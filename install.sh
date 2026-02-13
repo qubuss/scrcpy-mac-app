@@ -25,6 +25,9 @@ fi
 echo ""
 echo "📦 Installing $APP_NAME to $INSTALL_DIR..."
 
+# Kill running instance if any
+pkill -f ScrcpyMenuBar 2>/dev/null && echo "   Stopped running instance..." && sleep 1 || true
+
 # Create install directory if needed
 mkdir -p "$INSTALL_DIR"
 
@@ -37,8 +40,12 @@ fi
 # Copy app bundle
 cp -R "$SCRIPT_DIR/$APP_NAME" "$INSTALL_DIR/$APP_NAME"
 
-# Make launcher executable
+# Make executables executable
+chmod +x "$INSTALL_DIR/$APP_NAME/Contents/MacOS/ScrcpyMenuBar"
 chmod +x "$INSTALL_DIR/$APP_NAME/Contents/MacOS/scrcpy-launcher"
+
+# Clear quarantine flag (Gatekeeper bypass for unsigned app)
+xattr -cr "$INSTALL_DIR/$APP_NAME" 2>/dev/null || true
 
 # Register with macOS
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$INSTALL_DIR/$APP_NAME"
@@ -47,10 +54,9 @@ echo ""
 echo "✅ Installed! You can find Scrcpy in:"
 echo "   📁 $INSTALL_DIR/$APP_NAME"
 echo ""
-echo "To add to Dock:"
-echo "   1. Open Finder → Go → Go to Folder → ~/Applications"
-echo "   2. Drag Scrcpy to your Dock"
-echo "   — or —"
-echo "   Double-click to launch, then right-click Dock icon → Options → Keep in Dock"
+echo "Scrcpy v2.0 runs as a menu bar app (no Dock icon)."
+echo "Look for the 📱 icon in your menu bar!"
+echo ""
+echo "To launch: open $INSTALL_DIR/$APP_NAME"
 echo ""
 echo "🎉 Done!"
