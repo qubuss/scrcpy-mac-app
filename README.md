@@ -43,7 +43,7 @@ This will also install `adb` automatically.
 ### Quick install
 
 ```bash
-git clone https://github.com/JakubFryga/scrcpy-mac-app.git
+git clone https://github.com/qubuss/scrcpy-mac-app.git
 cd scrcpy-mac-app
 ./install.sh
 ```
